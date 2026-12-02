@@ -219,7 +219,6 @@ app/
 ├── not-found.tsx        # 404 em português
 ├── privacidade/         # Política de Privacidade
 ├── termos/              # Termos de Uso
-├── manifest.ts          # PWA manifest
 ├── robots.ts            # robots.txt (bloqueia deploys de preview)
 ├── sitemap.ts           # sitemap.xml
 └── globals.css          # tokens de design e utilitários

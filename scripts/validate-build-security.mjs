@@ -17,7 +17,6 @@ const expectedPublicFiles = [
   "_headers",
   "robots.txt",
   "sitemap.xml",
-  "manifest.webmanifest",
   "llms.txt",
   ".well-known/security.txt",
 ];
@@ -63,6 +62,7 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
     if (!exists(file)) failures.push(`arquivo público ausente no export: ${file}`);
   }
 
+  if (exists("manifest.webmanifest")) failures.push("manifesto PWA não deve ser exportado");
   if (!exists("404.html")) failures.push("404.html ausente no export");
 
   const files = collectFiles(outDir);
@@ -85,6 +85,9 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
     const html = fs.readFileSync(file, "utf8");
     const relative = path.relative(outDir, file);
 
+    if (/<link\b[^>]*\brel\s*=\s*["']manifest["']/i.test(html)) {
+      failures.push(`link de manifesto PWA encontrado em ${relative}`);
+    }
     if (/\bon[a-z]+\s*=/i.test(html)) failures.push(`handler HTML inline encontrado em ${relative}`);
     if (/\bjavascript\s*:/i.test(html)) failures.push(`URL javascript: encontrada em ${relative}`);
     if (/\b(?:src|href|action)\s*=\s*["']http:\/\//i.test(html)) {
