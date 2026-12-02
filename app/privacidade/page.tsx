@@ -24,7 +24,7 @@ export default function PrivacidadePage() {
     <LegalPage
       eyebrow="Política de Privacidade"
       title="Política de Privacidade"
-      updatedAt="27 de agosto de 2026"
+      updatedAt="2 de dezembro de 2026"
       intro={
         <>
           Esta política descreve como as informações fornecidas pelo visitante são tratadas
@@ -70,10 +70,9 @@ export default function PrivacidadePage() {
               contextualizar a conversa no texto da mensagem.
             </>,
             <>
-              Este site não armazena, em banco de dados, arquivo ou qualquer outro meio, o
-              nome ou o interesse informado. Os dados não são vendidos, comercializados nem
-              compartilhados com terceiros, exceto pelos canais de comunicação escolhidos
-              pelo próprio visitante, descritos a seguir.
+              A página não guarda o nome nem o interesse informado. Esses dados são usados
+              no dispositivo do visitante para montar a mensagem no canal de contato escolhido.
+              Eles não são enviados ao serviço de medição de desempenho descrito abaixo.
             </>,
           ],
         },
@@ -113,9 +112,10 @@ export default function PrivacidadePage() {
               WhatsApp ou e-mail.
             </>,
             <>
-              Este site não utiliza cookies de rastreamento, ferramentas de análise de dados
-              ou publicidade direcionada. Por esse motivo, não há necessidade de banner de
-              consentimento de cookies.
+              O site utiliza o Cloudflare Web Analytics para medir visitas e desempenho das
+              páginas, como visualizações e tempos de carregamento. Segundo a Cloudflare,
+              essa ferramenta não usa cookies nem armazenamento local para coletar essas
+              métricas e não é usada aqui para publicidade direcionada.
             </>,
           ],
         },

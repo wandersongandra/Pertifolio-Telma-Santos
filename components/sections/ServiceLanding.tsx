@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AreaDetailPanel } from "@/components/sections/AreaDetailPanel";
-import { siteData } from "@/content/site-data";
+import { siteData, whatsappPhone } from "@/content/site-data";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import {
   getAreaForService,
   servicePages,
@@ -12,6 +13,10 @@ export function ServiceLanding({ service }: { service: ServicePage }) {
   const related = servicePages.filter((item) => item.slug !== service.slug).slice(0, 4);
   const whatsapp = siteData.contato.channels.find((channel) => channel.type === "whatsapp");
   const email = siteData.contato.channels.find((channel) => channel.type === "email");
+  const whatsappMessage = siteData.contato.whatsappMessageTemplate.replace(
+    "{interesse}",
+    area.label.toLocaleLowerCase("pt-BR")
+  );
 
   return (
     <article className="py-14 md:py-24">
@@ -98,7 +103,7 @@ export function ServiceLanding({ service }: { service: ServicePage }) {
           <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4">
             {whatsapp && (
               <a
-                href={whatsapp.href}
+                href={buildWhatsAppLink(whatsappPhone, whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="link-draw pb-1 text-sm font-semibold uppercase tracking-[0.12em] text-ivory transition-colors hover:text-gold"

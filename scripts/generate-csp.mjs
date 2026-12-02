@@ -136,7 +136,7 @@ const csp = [
   "object-src 'none'",
   "frame-src 'none'",
   "worker-src 'none'",
-  "manifest-src 'self'",
+  "manifest-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
@@ -150,6 +150,12 @@ const updated = source.replace(
 );
 
 if (updated === source) throw new Error("linha Content-Security-Policy não encontrada em out/_headers");
+
+// Cloudflare Pages counts the entire _headers line, not just the value.
+const oversized = updated.split(/\r?\n/).findIndex((line) => line.length > 2000);
+if (oversized !== -1) {
+  throw new Error(`Cloudflare Pages: linha ${oversized + 1} de _headers excede 2000 caracteres; a CSP não pode ser publicada assim.`);
+}
 
 fs.writeFileSync(headersPath, updated);
 console.log(

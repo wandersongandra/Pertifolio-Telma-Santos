@@ -74,6 +74,7 @@ function validateCsp(csp, route) {
     ["object-src", "'none'"],
     ["frame-ancestors", "'none'"],
     ["worker-src", "'none'"],
+    ["manifest-src", "'none'"],
   ]) {
     if ((directives.get(name) || []).join(" ") !== expected) {
       failures.push(`${route}: ${name} não está em ${expected}`);

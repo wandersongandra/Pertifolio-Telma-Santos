@@ -169,6 +169,9 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
     if (!csp.includes("form-action 'none'")) failures.push("CSP deve usar form-action 'none'");
     if (!csp.includes("object-src 'none'")) failures.push("CSP deve usar object-src 'none'");
     if (!csp.includes("frame-ancestors 'none'")) failures.push("CSP deve usar frame-ancestors 'none'");
+    if (getDirective(csp, "manifest-src") !== "manifest-src 'none'") {
+      failures.push("CSP deve bloquear manifesto de aplicativo");
+    }
     if (!csp.includes("worker-src 'none'")) failures.push("CSP deve bloquear workers não usados");
   }
 
