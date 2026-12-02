@@ -111,6 +111,7 @@ function PanelContent({
         {servicePage && (
           <Link
             href={`/servicos/${servicePage.slug}`}
+            aria-label={`Ver esta área em detalhes: ${area.label}`}
             className="link-draw mt-8 inline-flex min-h-11 items-center pb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             Ver esta área em detalhes ↗

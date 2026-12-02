@@ -44,7 +44,7 @@ O artefato publicado fica no formato:
 default-src 'self'; script-src 'self' 'sha256-…' https://static.cloudflareinsights.com;
 script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
 font-src 'self'; connect-src 'self' https://cloudflareinsights.com; media-src 'none';
-object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self';
+object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none';
 base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 ```
 
@@ -390,7 +390,7 @@ estático do site.
 
 - **Severidade:** baixa, hardening preventivo.
 - **Correção:** acrescentados `script-src-attr 'none'`, `media-src 'none'`,
-  `frame-src 'none'`, `worker-src 'none'` e `manifest-src 'self'`;
+  `frame-src 'none'`, `worker-src 'none'` e `manifest-src 'none'`;
   `base-uri` passou a `'none'` e `form-action` a `'none'`.
 - **Headers complementares:** `X-Permitted-Cross-Domain-Policies: none` e
   `X-DNS-Prefetch-Control: off`.

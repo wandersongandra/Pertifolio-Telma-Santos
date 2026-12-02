@@ -10,10 +10,11 @@ const routes = [
   "/termos",
   "/sitemap.xml",
   "/robots.txt",
-  "/manifest.webmanifest",
   "/llms.txt",
   "/.well-known/security.txt",
 ];
+
+const retiredManifest = "/manifest.webmanifest";
 
 const requiredHeaders = [
   "strict-transport-security",
@@ -73,6 +74,7 @@ function validateCsp(csp, route) {
     ["object-src", "'none'"],
     ["frame-ancestors", "'none'"],
     ["worker-src", "'none'"],
+    ["manifest-src", "'none'"],
   ]) {
     if ((directives.get(name) || []).join(" ") !== expected) {
       failures.push(`${route}: ${name} não está em ${expected}`);
@@ -111,6 +113,9 @@ for (const route of routes) {
 
     if (htmlRoutes.has(route) && response.ok) {
       const body = await response.text();
+      if (/<link\b[^>]*\brel\s*=\s*["']manifest["']/i.test(body)) {
+        failures.push(`${route}: link de manifesto PWA ainda presente`);
+      }
       const canonical =
         body.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) ??
         body.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i);
@@ -161,6 +166,19 @@ for (const route of routes) {
     const message = error instanceof Error ? error.message : "erro desconhecido";
     failures.push(`${route}: ${message}`);
   }
+}
+
+try {
+  const response = await fetch(`${baseUrl}${retiredManifest}`, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (![404, 410].includes(response.status)) {
+    failures.push(`${retiredManifest}: deve estar desativado (HTTP ${response.status})`);
+  }
+} catch (error) {
+  const message = error instanceof Error ? error.message : "erro desconhecido";
+  failures.push(`${retiredManifest}: ${message}`);
 }
 
 try {
