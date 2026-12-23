@@ -54,7 +54,7 @@ jobs:
         run: npm audit --audit-level=high
 
       - name: OSV Scanner
-        uses: google/osv-scanner-action/osv-scanner-action@9a498708959aeaef5ef730655706c5a1df1edbc2
+        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e
         with:
           scan-args: |-
             --lockfile=package-lock.json
